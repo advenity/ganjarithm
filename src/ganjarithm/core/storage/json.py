@@ -17,12 +17,11 @@ class JSONStorage(StorageBackend):
 
     def save(self, experiment, path):
         path = Path(path)
-
-        path.parent.mkdir(parents=True, exist_ok=True)
-
         temporary_path = None
 
         try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+
             with tempfile.NamedTemporaryFile(
                 mode="w",
                 encoding="utf-8",
@@ -43,6 +42,12 @@ class JSONStorage(StorageBackend):
                 os.fsync(file.fileno())
 
             os.replace(temporary_path, path)
+
+        except OSError as error:
+            raise StorageError(
+                f"Unable to save experiment to: {path}. "
+                f"Reason: {error}"
+            ) from error
 
         finally:
             if temporary_path is not None:
