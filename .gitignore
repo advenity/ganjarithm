@@ -149,7 +149,6 @@ tmp/
 *.mdb
 *.duckdb
 
-storage/
 local_storage/
 
 
@@ -217,3 +216,6 @@ settings.local.*
 *.local.json
 *.local.yaml
 *.local.yml
+
+# Local experiment outputs
+experiments/

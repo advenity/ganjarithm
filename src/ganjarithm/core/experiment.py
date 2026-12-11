@@ -23,3 +23,16 @@ class Experiment:
             "metrics": self.metrics,
             "created_at": self.created_at.isoformat()
         }
+    
+    @classmethod
+    def from_info(cls, data):
+        experiment = cls(data["name"])
+
+        experiment.id = data["id"]
+        experiment.parameters = data["parameters"]
+        experiment.metrics = data["metrics"]
+        experiment.created_at = datetime.fromisoformat(
+            data["created_at"]
+        )
+
+        return experiment
