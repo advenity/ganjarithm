@@ -1,7 +1,8 @@
 from ganjarithm.core.storage.base import StorageBackend
+from ganjarithm.core.storage.registry import StorageBackendRegistry
 
 class StorageManager:
-    
+
     def __init__(self, backend: StorageBackend):
         if not isinstance(backend, StorageBackend):
             raise TypeError(
@@ -23,3 +24,10 @@ class StorageManager:
             )
 
         self.backend = backend
+
+    @classmethod
+    def from_backend(cls, name: str):
+        backend_class = StorageBackendRegistry.get(name)
+        backend = backend_class()
+
+        return cls(backend)
